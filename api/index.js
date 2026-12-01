@@ -88,6 +88,26 @@ const POLYMER_CATALOG = [
     rate: '₹108 / kg',
     density: '1.35 – 1.45 g/cm³',
     applications: ['Pipe fittings & valves', 'Electrical conduit boxes', 'Cable insulation profiles']
+  },
+  {
+    id: 'epdm-black',
+    name: 'EPDM Rubber Compound',
+    family: 'EPDM — Ethylene Propylene Diene Elastomer',
+    grade: 'Weather, Ozone & Steam-Resistant Sealing Grade',
+    color: 'Matte Charcoal Black',
+    rate: '₹168 / kg',
+    density: '1.12 – 1.18 g/cm³',
+    applications: ['Automotive door & window seals', 'Industrial flange gaskets', 'Radiator & coolant hoses']
+  },
+  {
+    id: 'nbr-elastomer',
+    name: 'NBR Nitrile Elastomer',
+    family: 'NBR — Acrylonitrile Butadiene Rubber',
+    grade: 'Oil, Fuel & Abrasion-Resistant Molding Grade',
+    color: 'Graphite Slate Black',
+    rate: '₹192 / kg',
+    density: '1.18 – 1.24 g/cm³',
+    applications: ['Hydraulic O-rings & oil seals', 'Fuel system diaphragms', 'Heavy-duty industrial rollers']
   }
 ];
 
@@ -96,6 +116,9 @@ function buildChatbotReply(message, activePolymerId) {
   const activeProduct = POLYMER_CATALOG.find(p => p.id === activePolymerId) || POLYMER_CATALOG[0];
 
   const matchedProduct = POLYMER_CATALOG.find(p => {
+    if (q.includes('epdm')) return p.id === 'epdm-black';
+    if (q.includes('nbr') || q.includes('nitrile')) return p.id === 'nbr-elastomer';
+    if (q.includes('rubber') || q.includes('elastomer') || q.includes('gasket') || q.includes('seal')) return p.id === 'epdm-black';
     if (q.includes('pa66') || q.includes('nylon 66')) return p.id === 'pa66-green';
     if (q.includes('pa6') || q.includes('nylon 6')) return p.id === 'pa6-red';
     if (q.includes('hdpe')) return p.id === 'hdpe-cobalt';
@@ -108,22 +131,29 @@ function buildChatbotReply(message, activePolymerId) {
     return false;
   }) || activeProduct;
 
+  if (q.includes('iso') || q.includes('certif') || q.includes('rohs') || q.includes('reach') || q.includes('fda') || q.includes('iatf') || q.includes('astm')) {
+    return {
+      reply: `Every dispatch from **Plastic** includes batch compliance documentation: ISO 9001:2015, IATF 16949:2016, RoHS 3, REACH, FDA 21 CFR 177 & ASTM test reports. Contact **sales@plasticpolymers.com** or **+91 44 4812 9400**.`,
+      productContext: matchedProduct
+    };
+  }
+
   if (q.includes('price') || q.includes('rate') || q.includes('cost') || q.includes('quote')) {
     return {
-      reply: `**${matchedProduct.name}**\n• **Indicative Rate:** ${matchedProduct.rate}\n• **Grade:** ${matchedProduct.grade}\n• **Order Contact:** +91 99406 60868 / Vimal@vimsenterprise.com`,
+      reply: `**${matchedProduct.name}**\n• **Indicative Rate:** ${matchedProduct.rate}\n• **Grade:** ${matchedProduct.grade}\n• **Order Contact:** +91 44 4812 9400 / sales@plasticpolymers.com`,
       productContext: matchedProduct
     };
   }
 
   if (q.includes('contact') || q.includes('team') || q.includes('phone') || q.includes('whatsapp') || q.includes('email')) {
     return {
-      reply: `Reach **VIMS Enterprises** directly:\n• **Call / WhatsApp:** +91 99406 60868\n• **Email:** Vimal@vimsenterprise.com`,
+      reply: `Reach **Plastic Technical Sales Desk** directly:\n• **Office Phone:** +91 44 4812 9400\n• **WhatsApp:** +91 98400 72190\n• **Email:** sales@plasticpolymers.com`,
       productContext: matchedProduct
     };
   }
 
   return {
-    reply: `**${matchedProduct.name}** (${matchedProduct.rate})\n• **Grade:** ${matchedProduct.grade}\n• **Color:** ${matchedProduct.color}\n• **Density:** ${matchedProduct.density}\n• **Applications:** ${matchedProduct.applications.join(', ')}\n\nContact **+91 99406 60868** or **Vimal@vimsenterprise.com** for orders.`,
+    reply: `**${matchedProduct.name}** (${matchedProduct.rate})\n• **Grade:** ${matchedProduct.grade}\n• **Color:** ${matchedProduct.color}\n• **Density:** ${matchedProduct.density}\n• **Applications:** ${matchedProduct.applications.join(', ')}\n\nContact **+91 44 4812 9400** or **sales@plasticpolymers.com** for orders.`,
     productContext: matchedProduct
   };
 }
@@ -152,10 +182,10 @@ module.exports = async (req, res) => {
   }
 
   if (url.includes('/api/enquiry') && req.method === 'POST') {
-    const referenceId = 'VIMS-' + Date.now().toString(36).toUpperCase();
+    const referenceId = 'PLS-' + Date.now().toString(36).toUpperCase();
     res.status(200).json({ status: 'ok', referenceId });
     return;
   }
 
-  res.status(200).json({ status: 'ok', service: 'VIMS Plastic Polymers API' });
+  res.status(200).json({ status: 'ok', service: 'Plastic Polymer & Elastomer API' });
 };

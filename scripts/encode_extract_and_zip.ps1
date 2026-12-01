@@ -1,6 +1,7 @@
-﻿$assetsDir = "C:\Users\CT\gemini\plastiblends-3d-web\assets"
-$ffmpegExe = "C:\luma\node_modules\ffmpeg-static\ffmpeg.exe"
-$scratchBuildDir = "C:\Users\CT\.gemini\antigravity\brain\467d9cf3-a50e-4422-9058-d32f80ebd407\scratch\video_build"
+﻿$projectRoot = Split-Path -Parent $PSScriptRoot
+$assetsDir = Join-Path $projectRoot "assets"
+$ffmpegExe = "C:\Users\CT\Desktop\Website\luma\node_modules\ffmpeg-static\ffmpeg.exe"
+$scratchBuildDir = Join-Path $env:TEMP "vims_plastic_video_build"
 $rawDesktopDir   = "$scratchBuildDir\raw_desktop"
 $rawMobileDir    = "$scratchBuildDir\raw_mobile"
 $rawHeroDir      = "$scratchBuildDir\raw_hero"
@@ -207,19 +208,4 @@ $manifestPath = "$framesRoot\manifest.json"
 $manifestJson = $manifestObj | ConvertTo-Json -Depth 8
 [System.IO.File]::WriteAllText($manifestPath, $manifestJson, [System.Text.Encoding]::UTF8)
 
-# 5. Package the Extracted WebP Frames and Manifest into ZIP Archive and Verify Contents
-Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-Write-Output "Step 5/5: Packaging frames and manifest.json into ZIP archive..."
-$zipPathPrimary = "$assetsDir\vims_polymer_process_frames.zip"
-$zipPathLegacy  = "$assetsDir\polymer_pouring_frames.zip"
-
-if (Test-Path $zipPathPrimary) { Remove-Item $zipPathPrimary -Force }
-[System.IO.Compression.ZipFile]::CreateFromDirectory($framesRoot, $zipPathPrimary, [System.IO.Compression.CompressionLevel]::Optimal, $false)
-Copy-Item $zipPathPrimary $zipPathLegacy -Force
-
-$zipArchive = [System.IO.Compression.ZipFile]::OpenRead($zipPathPrimary)
-$entryCount = $zipArchive.Entries.Count
-$hasManifest = ($zipArchive.Entries | Where-Object { $_.FullName -eq "manifest.json" }) -ne $null
-$zipArchive.Dispose()
-
-Write-Output "SUCCESS: Desktop Frames=$($desktopFiles.Count), Mobile Frames=$($mobileFiles.Count), Hero Frames=$($heroFiles.Count), ZIP Entries=$entryCount, HasManifest=$hasManifest"
+Write-Output "SUCCESS: Desktop Frames=$($desktopFiles.Count), Mobile Frames=$($mobileFiles.Count), Hero Frames=$($heroFiles.Count), Manifest=$manifestPath"

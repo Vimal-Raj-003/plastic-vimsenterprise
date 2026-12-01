@@ -1,6 +1,6 @@
 ﻿{
     "schemaVersion":  "2.0",
-    "generatedAt":  "2026-11-24T18:09:55.2304440+05:30",
+    "generatedAt":  "2026-11-26T11:15:19.7177808+05:30",
     "title":  "VIMS Enterprises — Continuous Photographic Polymer-to-Component Scroll Story",
     "videos":  {
                    "masterDesktop":  {
@@ -10,7 +10,7 @@
                                          "fps":  24,
                                          "durationSec":  7.5,
                                          "frameCount":  180,
-                                         "byteSize":  3110022
+                                         "byteSize":  3284855
                                      },
                    "masterMobile":  {
                                         "path":  "assets/video/vims_master_process_mobile.mp4",
@@ -19,7 +19,7 @@
                                         "fps":  24,
                                         "durationSec":  7.5,
                                         "frameCount":  180,
-                                        "byteSize":  1989615
+                                        "byteSize":  1876706
                                     },
                    "heroLoop":  {
                                     "path":  "assets/video/vims_hero_loop.mp4",
@@ -28,7 +28,7 @@
                                     "fps":  24,
                                     "durationSec":  1.5,
                                     "frameCount":  36,
-                                    "byteSize":  254260
+                                    "byteSize":  86623
                                 }
                },
     "posters":  {

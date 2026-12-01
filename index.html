@@ -1,326 +1,599 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIMS Enterprises | Thermoplastic Polymers &amp; Injection Molding</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Plastic | Real-World Polymer &amp; Elastomer Manufacturing</title>
   <meta name="description"
-    content="VIMS Enterprises — Real thermoplastic polymer granules pouring from glass into an injection molding machine, and automatic polymer raw material rate showcase." />
-  <link rel="preload" as="image" href="assets/frames/poster-desktop.webp" type="image/webp" />
+    content="Plastic — Live real-world Injection, Blow, Compression, and Roto Moulding factory production lines plus searchable industrial polymer and elastomer grades certified to ISO 9001, IATF 16949, RoHS, REACH, and FDA standards." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=clientReady11" />
 </head>
 
 <body>
-  <!-- Sleek Minimal Sticky Header -->
-  <header class="top-nav" id="top-nav">
-    <div class="nav-container">
-      <a href="#home" class="brand" aria-label="VIMS Enterprises Home">
-        <div class="brand-logo-wrap">
-          <svg class="vims-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true">
-            <path d="M12 22 L48 86 L60 66 L34 22 Z" fill="#1D8CF8" />
-            <path d="M38 22 L62 62 L73 44 L58 22 Z" fill="#38BDF8" />
-            <path d="M62 22 L75 42 L88 22 Z" fill="#0B7EF4" />
+  <!-- ========================================================================
+       MINIMAL ARCHITECTURAL HEADER
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" aria-label="Plastic Home">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="#38BDF8" stroke-width="2" />
+            <path d="M20 4V20M20 20L34 12M20 20L6 12" stroke="#94A3B8" stroke-width="1.5" />
+            <circle cx="20" cy="20" r="3.2" fill="#38BDF8" />
           </svg>
         </div>
-        <span class="brand-title">VIMS ENTERPRISES</span>
+        <div class="brand-text">
+          <span class="brand-name">Plastic</span>
+          <span class="brand-sub" data-i18n="brand.sub">Polymers &amp; Elastomers</span>
+        </div>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#home" class="nav-link active" data-nav-section="home">Home</a>
-        <a href="#process" class="nav-link" data-nav-section="process">Process</a>
-        <a href="#our-materials" class="nav-link" data-nav-section="our-materials">Our Polymers</a>
-        <a href="#site-footer" class="nav-link" data-nav-section="footer">Contact Us</a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-item" data-i18n="nav.home">Home</a>
+        <button type="button" class="nav-item active" data-process-trigger="injection" data-i18n="nav.injection">Injection</button>
+        <button type="button" class="nav-item" data-process-trigger="blow" data-i18n="nav.blow">Blow</button>
+        <button type="button" class="nav-item" data-process-trigger="compression" data-i18n="nav.compression">Compression</button>
+        <button type="button" class="nav-item" data-process-trigger="roto" data-i18n="nav.roto">Roto</button>
+        <a href="#materials" class="nav-item" data-i18n="nav.grades">Grades</a>
+        <a href="#industries" class="nav-item" data-i18n="nav.about">About</a>
+        <a href="#quote-form" class="nav-item" data-i18n="nav.contact">Contact Us</a>
       </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-util-btn" id="btn-lang-toggle" aria-label="Switch language to Hindi" title="English / हिंदी">हिंदी</button>
+        <button type="button" class="header-util-btn header-theme-btn" id="btn-theme-toggle" aria-label="Switch color theme" title="Toggle Dark / Light Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <a href="#quote-form" class="btn btn-primary header-quote-btn" data-i18n="nav.quote">Request Quote</a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer" hidden>
+      <a href="#home" class="mobile-nav-item" data-i18n="nav.home">Home</a>
+      <button type="button" class="mobile-nav-item" data-process-trigger="injection" data-i18n="mnav.injection">01 Injection Moulding</button>
+      <button type="button" class="mobile-nav-item" data-process-trigger="blow" data-i18n="mnav.blow">02 Blow Moulding</button>
+      <button type="button" class="mobile-nav-item" data-process-trigger="compression" data-i18n="mnav.compression">03 Compression Moulding</button>
+      <button type="button" class="mobile-nav-item" data-process-trigger="roto" data-i18n="mnav.roto">04 Roto Moulding</button>
+      <a href="#materials" class="mobile-nav-item" data-i18n="mnav.grades">Polymer &amp; Elastomer Grades</a>
+      <a href="#industries" class="mobile-nav-item" data-i18n="nav.about">About</a>
+      <a href="#certifications" class="mobile-nav-item" data-i18n="nav.certifications">Certifications</a>
+      <a href="#quote-form" class="mobile-nav-item" data-i18n="nav.contact">Contact Us</a>
+      <a href="/admin" class="mobile-nav-item" data-i18n="footer.admin">Admin Console</a>
+      <a href="#quote-form" class="btn btn-primary" data-i18n="nav.quote">Request Quote</a>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- ====================================================================
-         FULL-SCREEN PHOTOGRAPHIC SCROLL STORY + NON-STOP HEADER POURING
-         ==================================================================== -->
-    <section class="manufacturing-scroll-story" id="home"
-      aria-label="From Polymer Granules to Injection-Molded Component">
-      <div id="process" class="process-anchor-marker" aria-hidden="true"></div>
-
-      <div class="sticky-stage-viewport" id="sticky-stage-viewport">
-        <!-- Base 2D Photographic Sequence Canvas -->
-        <canvas id="sequence-scroll-canvas"
-          aria-label="Photographic sequence showing real polymer granules pouring continuously from a transparent glass container into an injection molding machine, melting inside the screw barrel, filling the mold cavity, and ejecting as a finished gear component."></canvas>
-
-        <!-- Live 60FPS Continuous Real Cylindrical Polymer Pour Overlay (Keeps pouring non-stop at the top header!) -->
-        <canvas id="live-continuous-pour-canvas" aria-hidden="true"></canvas>
-
-        <!-- Unique Two-Line Luxury Editorial Typography (Header Scene A) -->
-        <div class="hero-two-line-copy" id="hero-opening-overlay">
-          <h1 class="hero-unique-line1">Pure Polymer Granules,</h1>
-          <p class="hero-unique-line2">Molded into Engineering Precision.</p>
+    <!-- ======================================================================
+         SECTION 1: 4-PROCESS FULL-VIEW SCROLL STORIES (Injection -> Blow -> Compression -> Roto)
+         ====================================================================== -->
+    <section class="cinema-hero-zone" id="home" aria-label="Polymer Manufacturing Showcase">
+      <div class="cinema-hero-sticky" id="cinema-hero-sticky">
+        <div class="cinema-video-stage">
+          <!-- All 4 Untouched User Moulding Videos (Injection, Blow, Compression, Rotational — 60fps Full-View Scroll Canvas) -->
+          <canvas id="hero-inj-canvas" class="hero-inj-canvas" aria-label="Injection, Blow, Compression, and Rotational Moulding real-time scroll showcase"></canvas>
         </div>
 
-        <!-- Minimal Side Process Caption + Interactive 5-Stage Process Visualization Bar (Scenes B–H) -->
-        <div class="scene-minimal-caption" id="scene-caption-overlay" aria-live="polite" hidden>
-          <span class="scene-minimal-step" id="scene-caption-kicker">STAGE 01 &bull; HOPPER FEED</span>
-          <h2 class="scene-minimal-heading" id="scene-caption-title">Granules Enter Hopper</h2>
-          <p class="scene-minimal-desc" id="scene-caption-body">
-            Real polymer granules flow directly into the stainless-steel machine hopper.
-          </p>
+        <div class="cinema-hero-vignette" aria-hidden="true"></div>
+
+        <!-- Clean Minimal Background-Merged Editorial Typography (No boxes, no lines, no numbers) -->
+        <div class="cinema-hero-caption" id="cinema-hero-caption">
+          <span class="cinema-clean-kicker" id="hero-clean-kicker">Injection Moulding</span>
+          <h2 class="cinema-clean-title" id="hero-step-title">Raw Polymer Feed</h2>
+          <p class="cinema-clean-desc" id="hero-step-desc">Virgin pellets poured cleanly into the stainless hopper.</p>
         </div>
 
-        <!-- Sleek Interactive Process Visualization Timeline Pill at Bottom-Center -->
-        <div class="process-viz-timeline" id="process-viz-timeline" role="navigation"
-          aria-label="Injection Molding Process Stages">
-          <button type="button" class="viz-stage-node active" data-jump-frame="1">
-            <span class="viz-dot"></span>
-            <span class="viz-label">Glass Pour</span>
-          </button>
-          <button type="button" class="viz-stage-node" data-jump-frame="48">
-            <span class="viz-dot"></span>
-            <span class="viz-label">Hopper Feed</span>
-          </button>
-          <button type="button" class="viz-stage-node" data-jump-frame="92">
-            <span class="viz-dot"></span>
-            <span class="viz-label">Screw Melt</span>
-          </button>
-          <button type="button" class="viz-stage-node" data-jump-frame="124">
-            <span class="viz-dot"></span>
-            <span class="viz-label">Mold Inject</span>
-          </button>
-          <button type="button" class="viz-stage-node" data-jump-frame="144">
-            <span class="viz-dot"></span>
-            <span class="viz-label">Cool &amp; Open</span>
-          </button>
-          <button type="button" class="viz-stage-node" data-jump-frame="166">
-            <span class="viz-dot"></span>
-            <span class="viz-label">Part Eject</span>
-          </button>
+        <!-- Sleek Skip Process Control (jumps cleanly past all 4 videos straight to Grades catalog) -->
+        <button type="button" class="skip-process-btn" id="btn-skip-processes" aria-label="Skip moulding processes to polymer grades">
+          <span data-i18n="skip.btn">Skip Processes</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2: SEARCHABLE POLYMER & ELASTOMER CATALOG
+         ====================================================================== -->
+    <section class="materials-section" id="materials" aria-labelledby="materials-heading">
+      <div class="section-shell">
+        <div class="materials-header">
+          <div>
+            <span class="section-kicker" data-i18n="mat.kicker">Resin &amp; Rubber Index</span>
+            <h2 class="section-heading" id="materials-heading" data-i18n="mat.heading">Polymer &amp; Elastomer Grades</h2>
+          </div>
+
+          <div class="catalog-search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="catalog-search-input"
+              placeholder="Search"
+              data-i18n-placeholder="mat.search"
+              aria-label="Search" />
+          </div>
+        </div>
+
+        <div class="catalog-filter-bar">
+          <div class="filter-tabs" role="tablist" aria-label="Material Category Filters">
+            <button type="button" class="filter-tab is-active" data-filter="all" data-i18n="filter.all">All</button>
+            <button type="button" class="filter-tab" data-filter="commodity" data-i18n="filter.commodity">Commodity</button>
+            <button type="button" class="filter-tab" data-filter="engineering" data-i18n="filter.engineering">Engineering</button>
+            <button type="button" class="filter-tab" data-filter="highperf" data-i18n="filter.highperf">High-Perf</button>
+            <button type="button" class="filter-tab" data-filter="elastomer" data-i18n="filter.elastomer">Elastomers</button>
+          </div>
+
+          <div class="process-filter-group" aria-label="Filter by Moulding Process">
+            <button type="button" class="proc-pill is-active" data-proc-filter="all" data-i18n="proc.all">All Processes</button>
+            <button type="button" class="proc-pill" data-proc-filter="Injection" data-i18n="nav.injection">Injection</button>
+            <button type="button" class="proc-pill" data-proc-filter="Blow" data-i18n="nav.blow">Blow</button>
+            <button type="button" class="proc-pill" data-proc-filter="Compression" data-i18n="nav.compression">Compression</button>
+            <button type="button" class="proc-pill" data-proc-filter="Roto" data-i18n="nav.roto">Roto</button>
+          </div>
+
+          <div class="carousel-nav">
+            <button type="button" class="carousel-btn" id="cards-prev-btn" aria-label="Scroll Left">&#8592;</button>
+            <button type="button" class="carousel-btn" id="cards-next-btn" aria-label="Scroll Right">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="cards-viewport" id="cards-viewport">
+          <div class="cards-track" id="cards-track" role="list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+        <p class="empty-search-msg" id="empty-search-msg" hidden data-i18n="mat.empty">
+          No matching polymer or elastomer grade found. Try searching PP, LLDPE, EPDM, or Roto.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3: LIVE-ANIMATED INDUSTRIAL SECTORS
+         ====================================================================== -->
+    <section class="industries-section" id="industries" aria-labelledby="industries-heading">
+      <div class="section-shell">
+        <div class="section-header-split">
+          <div>
+            <span class="section-kicker section-kicker-cyan" data-i18n="ind.kicker">Sector Applications</span>
+            <h2 class="section-heading section-heading-light" id="industries-heading" data-i18n="ind.heading">Industries Powered by Plastic</h2>
+          </div>
+          <p class="section-lead-light" data-i18n="ind.lead">Engineered flow indices, thermal ratings, and cured elastomer compounds.</p>
+        </div>
+
+        <div class="industries-grid">
+          <article class="industry-card reveal-card">
+            <div class="ind-anim-visual" aria-hidden="true">
+              <svg class="anim-spin-slow" viewBox="0 0 48 48" fill="none" stroke="#38BDF8" stroke-width="2">
+                <circle cx="24" cy="24" r="9" />
+                <path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.6 3.6M33.9 33.9l3.6 3.6M37.5 10.5l-3.6 3.6M14.1 33.9l-3.6 3.6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 data-i18n="ind.c1t">Automotive &amp; EV</h3>
+            <p data-i18n="ind.c1d">Precision gears, connectors, battery seals &amp; structural under-hood parts.</p>
+            <span class="industry-grades">PA66 &bull; POM &bull; ABS &bull; EPDM</span>
+          </article>
+
+          <article class="industry-card reveal-card">
+            <div class="ind-anim-visual" aria-hidden="true">
+              <svg class="anim-float-wave" viewBox="0 0 48 48" fill="none" stroke="#38BDF8" stroke-width="2">
+                <rect x="14" y="12" width="20" height="28" rx="5" />
+                <path d="M19 12V8h10v4" />
+                <path d="M14 25c3.5-2.5 6.5 2.5 10 0s6.5 2.5 10 0" stroke="#FF7A18" />
+              </svg>
+            </div>
+            <h3 data-i18n="ind.c2t">Blow &amp; Rigid Packaging</h3>
+            <p data-i18n="ind.c2d">FDA food containers, PET preforms, chemical drums &amp; closures.</p>
+            <span class="industry-grades">PET &bull; HDPE &bull; PP &bull; LDPE</span>
+          </article>
+
+          <article class="industry-card reveal-card">
+            <div class="ind-anim-visual" aria-hidden="true">
+              <svg class="anim-pulse-ring" viewBox="0 0 48 48" fill="none" stroke="#38BDF8" stroke-width="2">
+                <circle cx="24" cy="24" r="15" stroke-dasharray="6 4" />
+                <circle cx="24" cy="24" r="8" stroke="#FF7A18" />
+                <circle cx="24" cy="24" r="2.5" fill="#38BDF8" />
+              </svg>
+            </div>
+            <h3 data-i18n="ind.c3t">Industrial Seals &amp; Rubber</h3>
+            <p data-i18n="ind.c3d">Compression-molded oil, steam &amp; chemical-resistant O-rings and gaskets.</p>
+            <span class="industry-grades">EPDM &bull; NBR &bull; FKM &bull; VMQ</span>
+          </article>
+
+          <article class="industry-card reveal-card">
+            <div class="ind-anim-visual" aria-hidden="true">
+              <svg class="anim-float-wave" viewBox="0 0 48 48" fill="none" stroke="#38BDF8" stroke-width="2">
+                <rect x="11" y="13" width="26" height="26" rx="4" />
+                <path d="M11 21h26M11 29h26M19 13V9h10v4" stroke="#FF7A18" />
+              </svg>
+            </div>
+            <h3 data-i18n="ind.c4t">Roto Tanks &amp; Infrastructure</h3>
+            <p data-i18n="ind.c4d">Seamless rotational-molded water tanks, pressure pipes &amp; industrial silos.</p>
+            <span class="industry-grades">LLDPE &bull; HDPE &bull; uPVC</span>
+          </article>
+
+          <article class="industry-card reveal-card">
+            <div class="ind-anim-visual" aria-hidden="true">
+              <svg class="anim-pulse-ring" viewBox="0 0 48 48" fill="none" stroke="#38BDF8" stroke-width="2">
+                <path d="M26 7L12 26h11l-2 15 15-19H25l1-15z" stroke="#FF7A18" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 data-i18n="ind.c5t">Electrical &amp; Aerospace</h3>
+            <p data-i18n="ind.c5d">UL94-V0 switchgear enclosures, high-temp PEEK &amp; PTFE insulators.</p>
+            <span class="industry-grades">PC &bull; PEEK &bull; PTFE &bull; PBT</span>
+          </article>
+
+          <article class="industry-card reveal-card">
+            <div class="ind-anim-visual" aria-hidden="true">
+              <svg class="anim-spin-slow" viewBox="0 0 48 48" fill="none" stroke="#38BDF8" stroke-width="2">
+                <circle cx="24" cy="24" r="15" />
+                <path d="M24 15v18M15 24h18" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 data-i18n="ind.c6t">Medical &amp; Cleanroom</h3>
+            <p data-i18n="ind.c6d">Autoclavable optical PC, virgin PP housings &amp; biocompatible silicone.</p>
+            <span class="industry-grades">Optical PC &bull; Virgin PP &bull; VMQ</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         FAST AUTO-SLIDING NON-SQUARE (CIRCULAR / CAPSULE MEDALLION) POLYMER CARDS
-         (Moves briskly & automatically; shows Polymer Image + Rate; click for Details)
-         ==================================================================== -->
-    <section class="polymers-slider-section" id="our-materials" aria-labelledby="polymers-section-title">
-      <div class="polymers-shell">
-        <div class="polymers-topbar">
-          <div class="polymers-title-wrap">
-            <span class="polymers-eyebrow">RAW MATERIAL CATALOG</span>
-            <h2 class="polymers-heading" id="polymers-section-title">Our Polymers</h2>
-          </div>
-          <div class="slider-nav-group">
-            <button type="button" class="slider-circle-btn" id="slider-prev-btn" aria-label="Previous Polymer">
-              &#8592;
-            </button>
-            <button type="button" class="slider-circle-btn" id="slider-next-btn" aria-label="Next Polymer">
-              &#8594;
-            </button>
-          </div>
-        </div>
+    <!-- ======================================================================
+         SECTION 4: AUTHENTIC OFFICIAL CERTIFICATES
+         ====================================================================== -->
+    <section class="certifications-section" id="certifications" aria-labelledby="certs-heading">
+      <div class="section-shell">
+        <div class="certs-layout">
+          <div class="certs-main">
+            <span class="section-kicker" data-i18n="cert.kicker">Audited Global Standards</span>
+            <h2 class="section-heading" id="certs-heading" data-i18n="cert.heading">Official Certificates</h2>
 
-        <!-- Fast Auto-Sliding Horizontal Track of Circular/Capsule Polymer Medallions -->
-        <div class="polymer-cards-viewport" id="polymer-cards-viewport">
-          <div class="polymer-cards-track" id="polymer-cards-track" role="list">
-            <!-- Populated dynamically in app.js -->
+            <div class="certs-grid">
+              <article class="cert-plaque reveal-card">
+                <div class="cert-plaque-inner">
+                  <div class="cert-plaque-top">
+                    <span class="cert-doc-label">Certificate of Registration</span>
+                    <span class="cert-reg-no">IN-9001-2026-4418</span>
+                  </div>
+                  <div class="cert-plaque-body">
+                    <div>
+                      <span class="cert-standard">ISO 9001:2015</span>
+                      <h3>Quality Management System</h3>
+                      <p>Traceable lot compounding &amp; signed batch COA release.</p>
+                    </div>
+                    <div class="cert-foil-seal" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" fill="none"><path d="M23 43L18 60L27 55L32 61L37 55L46 60L41 43" fill="#0284C7" opacity="0.85"/><circle cx="32" cy="27" r="20" fill="url(#s1)" stroke="#0369A1" stroke-width="1.5"/><circle cx="32" cy="27" r="15.5" stroke="#E0F2FE" stroke-width="1" stroke-dasharray="2.5 2"/><path d="M25 27.5L29.5 32L39.5 22" stroke="#082F49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="s1" x1="12" y1="7" x2="52" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#E0F2FE"/><stop offset="0.5" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg>
+                    </div>
+                  </div>
+                  <div class="cert-plaque-footer">
+                    <span>Audited by <strong>TÜV SÜD</strong></span>
+                    <span class="cert-valid">Valid Thru 2028</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="cert-plaque reveal-card">
+                <div class="cert-plaque-inner">
+                  <div class="cert-plaque-top">
+                    <span class="cert-doc-label">Automotive Standard</span>
+                    <span class="cert-reg-no">IATF-0492811</span>
+                  </div>
+                  <div class="cert-plaque-body">
+                    <div>
+                      <span class="cert-standard">IATF 16949:2016</span>
+                      <h3>Automotive OEM Supply</h3>
+                      <p>Zero-defect SPC &amp; PPAP Level-3 material submissions.</p>
+                    </div>
+                    <div class="cert-foil-seal" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" fill="none"><path d="M23 43L18 60L27 55L32 61L37 55L46 60L41 43" fill="#0284C7" opacity="0.85"/><circle cx="32" cy="27" r="20" fill="url(#s2)" stroke="#0369A1" stroke-width="1.5"/><circle cx="32" cy="27" r="15.5" stroke="#E0F2FE" stroke-width="1" stroke-dasharray="2.5 2"/><path d="M25 27.5L29.5 32L39.5 22" stroke="#082F49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="s2" x1="12" y1="7" x2="52" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#E0F2FE"/><stop offset="0.5" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg>
+                    </div>
+                  </div>
+                  <div class="cert-plaque-footer">
+                    <span>Certified by <strong>Bureau Veritas</strong></span>
+                    <span class="cert-valid">Valid Thru 2028</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="cert-plaque reveal-card">
+                <div class="cert-plaque-inner">
+                  <div class="cert-plaque-top">
+                    <span class="cert-doc-label">Chemical Safety</span>
+                    <span class="cert-reg-no">EU-SVHC-2026-88</span>
+                  </div>
+                  <div class="cert-plaque-body">
+                    <div>
+                      <span class="cert-standard">RoHS 3 &amp; REACH</span>
+                      <h3>Global Safe Chemistry</h3>
+                      <p>Verified EU 2015/863 &amp; ECHA SVHC compliance.</p>
+                    </div>
+                    <div class="cert-foil-seal" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" fill="none"><path d="M23 43L18 60L27 55L32 61L37 55L46 60L41 43" fill="#0284C7" opacity="0.85"/><circle cx="32" cy="27" r="20" fill="url(#s3)" stroke="#0369A1" stroke-width="1.5"/><circle cx="32" cy="27" r="15.5" stroke="#E0F2FE" stroke-width="1" stroke-dasharray="2.5 2"/><path d="M25 27.5L29.5 32L39.5 22" stroke="#082F49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="s3" x1="12" y1="7" x2="52" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#E0F2FE"/><stop offset="0.5" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg>
+                    </div>
+                  </div>
+                  <div class="cert-plaque-footer">
+                    <span>Verified <strong>SGS Labs</strong></span>
+                    <span class="cert-valid">Active 2026</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="cert-plaque reveal-card">
+                <div class="cert-plaque-inner">
+                  <div class="cert-plaque-top">
+                    <span class="cert-doc-label">Direct Contact</span>
+                    <span class="cert-reg-no">CFR-177.1520</span>
+                  </div>
+                  <div class="cert-plaque-body">
+                    <div>
+                      <span class="cert-standard">FDA 21 CFR 177</span>
+                      <h3>Food &amp; Medical Grade</h3>
+                      <p>Virgin PP, HDPE, LDPE &amp; PET food-contact certified.</p>
+                    </div>
+                    <div class="cert-foil-seal" aria-hidden="true">
+                      <svg viewBox="0 0 64 64" fill="none"><path d="M23 43L18 60L27 55L32 61L37 55L46 60L41 43" fill="#0284C7" opacity="0.85"/><circle cx="32" cy="27" r="20" fill="url(#s4)" stroke="#0369A1" stroke-width="1.5"/><circle cx="32" cy="27" r="15.5" stroke="#E0F2FE" stroke-width="1" stroke-dasharray="2.5 2"/><path d="M25 27.5L29.5 32L39.5 22" stroke="#082F49" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="s4" x1="12" y1="7" x2="52" y2="47" gradientUnits="userSpaceOnUse"><stop stop-color="#E0F2FE"/><stop offset="0.5" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs></svg>
+                    </div>
+                  </div>
+                  <div class="cert-plaque-footer">
+                    <span>Verified <strong>Intertek Labs</strong></span>
+                    <span class="cert-valid">Active 2026</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside class="lab-panel reveal-card" aria-label="In-House Lab Verification">
+            <span class="section-kicker section-kicker-cyan" data-i18n="lab.kicker">In-House Lab</span>
+            <h3 class="lab-title" data-i18n="lab.title">Batch Release QC</h3>
+            <ul class="lab-checks">
+              <li><strong>Melt Flow Index (MFI)</strong><span>ASTM D1238 Viscosity</span></li>
+              <li><strong>Tensile &amp; Impact</strong><span>ASTM D638 / Izod D256</span></li>
+              <li><strong>Moisture &amp; Density</strong><span>&lt; 0.02% &bull; ASTM D792</span></li>
+              <li><strong>Shore A &amp; UL94</strong><span>Elastomer &amp; Flame Spec</span></li>
+            </ul>
+            <a href="#quote-form" class="btn btn-primary lab-cta" data-i18n="lab.cta">Request Sample + COA</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5: B2B QUOTE & SAMPLE REQUEST
+         ====================================================================== -->
+    <section class="rfq-section" id="quote-form" aria-labelledby="rfq-heading">
+      <div class="section-shell">
+        <div class="rfq-grid">
+          <div class="rfq-info-panel">
+            <span class="section-kicker section-kicker-cyan" data-i18n="rfq.kicker">Direct Technical Desk</span>
+            <h2 class="rfq-heading" id="rfq-heading" data-i18n="rfq.heading">Request Quote or Trial Sample</h2>
+            <p class="rfq-lead" data-i18n="rfq.lead">25 kg trial bags to 25 MT full truckloads with signed COA &amp; TDS.</p>
+
+            <div class="rfq-contact-list">
+              <div class="rfq-contact-item"><span data-i18n="rfq.sales">Sales Desk</span><a href="tel:+914448129400">+91 44 4812 9400</a></div>
+              <div class="rfq-contact-item"><span data-i18n="rfq.email">Email</span><a href="mailto:sales@plasticpolymers.com">sales@plasticpolymers.com</a></div>
+              <div class="rfq-contact-item"><span>WhatsApp</span><a href="https://wa.me/919840072190" target="_blank" rel="noopener noreferrer">+91 98400 72190 &#8599;</a></div>
+              <div class="rfq-contact-item"><span data-i18n="rfq.plant">Plant</span><strong>Plot 42, SIPCOT Industrial Corridor, Chennai</strong></div>
+            </div>
+          </div>
+
+          <div class="rfq-form-card">
+            <form id="rfq-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="rfq-name"><span data-i18n="rfq.name">Full Name</span> <span class="req">*</span></label>
+                  <input type="text" id="rfq-name" name="name" required placeholder="e.g. Rajesh Nair" />
+                </div>
+                <div class="form-field">
+                  <label for="rfq-company" data-i18n="rfq.company">Company</label>
+                  <input type="text" id="rfq-company" name="company" placeholder="e.g. Precision Moldings Pvt Ltd" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="rfq-contact"><span data-i18n="rfq.contact">Email or Phone</span> <span class="req">*</span></label>
+                  <input type="text" id="rfq-contact" name="contact" required placeholder="name@company.com or +91..." />
+                </div>
+                <div class="form-field">
+                  <label for="rfq-quantity" data-i18n="rfq.volume">Volume / MOQ</label>
+                  <select id="rfq-quantity" name="quantity">
+                    <option value="25 kg Trial Sample">25 kg Trial Sample</option>
+                    <option value="500 kg – 2 MT">500 kg – 2 MT</option>
+                    <option value="2 MT – 10 MT" selected>2 MT – 10 MT</option>
+                    <option value="10+ MT Monthly Contract">10+ MT Monthly Contract</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="rfq-polymer"><span data-i18n="rfq.grade">Polymer or Elastomer Grade</span> <span class="req">*</span></label>
+                <select id="rfq-polymer" name="polymer" required></select>
+              </div>
+
+              <div class="form-field">
+                <label for="rfq-notes" data-i18n="rfq.notes">Process &amp; Spec Notes</label>
+                <textarea id="rfq-notes" name="notes" rows="2" placeholder="Injection / Blow / Compression / Roto, target MFI or Shore hardness..."></textarea>
+              </div>
+
+              <p class="rfq-error" id="rfq-error" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-lg rfq-submit-btn" id="rfq-submit-btn" data-i18n="rfq.submit">Submit Quote Request</button>
+            </form>
+
+            <div class="rfq-success-panel" id="rfq-success-panel" hidden aria-live="polite">
+              <div class="success-badge" data-i18n="rfq.logged">Enquiry Logged</div>
+              <h3 data-i18n="rfq.received">Quote Request Received</h3>
+              <div class="success-ref-box" id="rfq-ref-id">PLS-00000</div>
+              <p class="success-summary" id="rfq-success-summary"></p>
+              <button type="button" class="btn btn-outline-dark" id="rfq-reset-btn" data-i18n="rfq.another">Submit Another Request</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ====================================================================
-       PROPER COMPLETE FOOTER (Company Identity, Contact Us, Privacy Policy, Terms)
-       ==================================================================== -->
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
   <footer class="site-footer" id="site-footer">
     <div class="site-footer-inner">
       <div class="footer-col-brand">
-        <div class="footer-logo-row">
-          <div class="brand-logo-wrap">
-            <svg class="vims-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true">
-              <path d="M12 22 L48 86 L60 66 L34 22 Z" fill="#1D8CF8" />
-              <path d="M38 22 L62 62 L73 44 L58 22 Z" fill="#38BDF8" />
-              <path d="M62 22 L75 42 L88 22 Z" fill="#0B7EF4" />
-            </svg>
-          </div>
-          <span class="footer-brand-title">VIMS ENTERPRISES</span>
-        </div>
-        <p class="footer-tagline">
-          Industrial thermoplastic polymer granules &amp; precision injection molding solutions.
-        </p>
+        <span class="footer-brand-title">Plastic</span>
+        <p class="footer-tagline" data-i18n="footer.tagline">Real-time engineered thermoplastic polymers, high-performance resins &amp; elastomer compounds.</p>
       </div>
-
-      <nav class="footer-col-links" aria-label="Footer Navigation">
-        <span class="footer-col-heading">Quick Links</span>
-        <a href="#home">Home</a>
-        <a href="#process">Molding Process</a>
-        <a href="#our-materials">Our Polymers</a>
-        <button type="button" class="footer-action-link" id="footer-contact-btn">Contact Us</button>
-      </nav>
-
       <div class="footer-col-links">
-        <span class="footer-col-heading">Legal &amp; Policies</span>
-        <button type="button" class="footer-action-link" data-legal-modal="privacy">Privacy Policy</button>
-        <button type="button" class="footer-action-link" data-legal-modal="terms">Terms of Service</button>
+        <span class="footer-col-heading" data-i18n="footer.processes">Moulding Processes</span>
+        <button type="button" class="footer-action-link" data-process-trigger="injection" data-i18n="footer.inj">Injection Moulding</button>
+        <button type="button" class="footer-action-link" data-process-trigger="blow" data-i18n="footer.blow">Blow Moulding</button>
+        <button type="button" class="footer-action-link" data-process-trigger="compression" data-i18n="footer.comp">Compression Moulding</button>
+        <button type="button" class="footer-action-link" data-process-trigger="roto" data-i18n="footer.roto">Roto Moulding</button>
       </div>
-
       <div class="footer-col-contact">
-        <span class="footer-col-heading">Contact Us</span>
-        <a href="tel:+919940660868" class="footer-contact-item">&#9742; +91 99406 60868</a>
-        <a href="mailto:Vimal@vimsenterprise.com" class="footer-contact-item">&#9993; Vimal@vimsenterprise.com</a>
-        <a href="https://wa.me/919940660868" target="_blank" rel="noopener noreferrer" class="footer-whatsapp-pill">
-          WhatsApp Enquiry &#8599;
-        </a>
+        <span class="footer-col-heading" data-i18n="footer.contact">Contact</span>
+        <a href="tel:+914448129400" class="footer-contact-item">+91 44 4812 9400</a>
+        <a href="mailto:sales@plasticpolymers.com" class="footer-contact-item">sales@plasticpolymers.com</a>
+        <span class="footer-address">Plot 42, SIPCOT Industrial Corridor, Chennai</span>
       </div>
     </div>
-
     <div class="site-footer-bottom">
-      <span>&copy; 2026 VIMS Enterprises. All rights reserved.</span>
+      <span>&copy; 2026 Plastic. <span data-i18n="footer.rights">All rights reserved.</span></span>
       <div class="footer-bottom-policies">
-        <button type="button" class="footer-action-link" data-legal-modal="privacy">Privacy Policy</button>
+        <button type="button" class="footer-action-link" data-legal-modal="privacy" data-i18n="footer.privacy">Privacy</button>
         <span>&bull;</span>
-        <button type="button" class="footer-action-link" data-legal-modal="terms">Terms of Service</button>
+        <button type="button" class="footer-action-link" data-legal-modal="terms" data-i18n="footer.terms">Terms</button>
         <span>&bull;</span>
-        <button type="button" class="footer-action-link" id="footer-bottom-contact-btn">Contact Us</button>
+        <a href="/admin" class="footer-action-link" data-i18n="footer.adminShort">Admin</a>
       </div>
     </div>
   </footer>
 
-  <!-- ====================================================================
-       POLYMER DETAILS & CONTACT US MODAL (Opens when clicking any Polymer)
-       ==================================================================== -->
-  <div class="polymer-modal-backdrop" id="polymer-modal-backdrop" hidden>
-    <div class="polymer-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-polymer-name">
-      <button type="button" class="polymer-modal-close" id="polymer-modal-close" aria-label="Close Details">
-        &#10005;
-      </button>
-
-      <div class="polymer-modal-grid">
-        <div class="polymer-modal-img-wrap">
+  <!-- SPEC MODAL -->
+  <div class="modal-backdrop" id="polymer-modal-backdrop" hidden>
+    <div class="spec-modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-polymer-name">
+      <button type="button" class="modal-close-btn" id="polymer-modal-close" aria-label="Close">&#10005;</button>
+      <div class="spec-modal-grid">
+        <div class="spec-modal-media">
           <img id="modal-polymer-img" src="assets/user_card_2_white.jpg" alt="Polymer Granules" />
           <span class="modal-rate-badge" id="modal-polymer-rate">&#8377;118 / kg</span>
         </div>
-
-        <div class="polymer-modal-info">
-          <span class="modal-code-pill" id="modal-polymer-code">PP &bull; INDUSTRIAL GRADE</span>
-          <h3 class="modal-title" id="modal-polymer-name">Polypropylene (PP)</h3>
-          <p class="modal-desc" id="modal-polymer-desc">
-            High stiffness, chemical resistance, and fatigue durability for automotive, packaging, and household molded components.
-          </p>
-
-          <div class="modal-specs-list">
-            <div class="modal-spec-item">
-              <span>Grade</span>
-              <strong id="modal-polymer-grade">Virgin Injection &amp; Raffia Grade</strong>
-            </div>
-            <div class="modal-spec-item">
-              <span>Color</span>
-              <strong id="modal-polymer-color">Natural Virgin White</strong>
-            </div>
-            <div class="modal-spec-item">
-              <span>Density</span>
-              <strong id="modal-polymer-density">0.90 – 0.91 g/cm³</strong>
-            </div>
+        <div class="spec-modal-body">
+          <div>
+            <span class="modal-code-pill" id="modal-polymer-code">PP &bull; COMMODITY</span>
+            <h3 class="modal-title" id="modal-polymer-name">Polypropylene (PP)</h3>
+            <p class="modal-desc" id="modal-polymer-desc"></p>
           </div>
-
-          <div class="modal-contact-zone">
-            <button type="button" class="btn-modal-contact" id="btn-modal-contact-toggle">
-              Contact Us for Order
-            </button>
-
-            <div class="modal-contact-reveal" id="modal-contact-reveal" hidden>
-              <div class="contact-demo-line">
-                <span>Call / WhatsApp:</span>
-                <a href="tel:+919940660868">+91 99406 60868</a>
-              </div>
-              <div class="contact-demo-line">
-                <span>Sales Email:</span>
-                <a href="mailto:Vimal@vimsenterprise.com">Vimal@vimsenterprise.com</a>
-              </div>
-            </div>
+          <div class="modal-specs-list">
+            <div class="modal-spec-item"><span>Grade</span><strong id="modal-polymer-grade"></strong></div>
+            <div class="modal-spec-item"><span>Density</span><strong id="modal-polymer-density"></strong></div>
+            <div class="modal-spec-item"><span>Processes</span><strong id="modal-polymer-processes"></strong></div>
+            <div class="modal-spec-item"><span>Compliance</span><strong id="modal-polymer-certs"></strong></div>
+          </div>
+          <div class="modal-actions-row">
+            <button type="button" class="btn btn-primary" id="btn-modal-quote-grade">Quote This Grade</button>
+            <button type="button" class="btn btn-outline-dark" id="btn-modal-open-tds">Open Datasheet</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ====================================================================
-       PRIVACY POLICY & TERMS OF SERVICE MODAL
-       ==================================================================== -->
-  <div class="legal-modal-backdrop" id="legal-modal-backdrop" hidden>
+  <!-- DATASHEET (TDS) MODAL -->
+  <div class="modal-backdrop" id="datasheet-modal-backdrop" hidden>
+    <div class="tds-modal-card" role="dialog" aria-modal="true" aria-labelledby="tds-modal-title">
+      <div class="tds-modal-header">
+        <div>
+          <span class="tds-doc-kicker" id="tds-modal-code">TECHNICAL DATASHEET &bull; TDS</span>
+          <h3 id="tds-modal-title">Polypropylene (PP)</h3>
+        </div>
+        <button type="button" class="modal-close-btn modal-close-inline" id="tds-modal-close" aria-label="Close">&#10005;</button>
+      </div>
+      <div class="tds-modal-body">
+        <p class="tds-summary" id="tds-modal-desc"></p>
+        <div class="tds-table-wrap">
+          <table class="tds-spec-table">
+            <thead>
+              <tr><th>Property</th><th>Typical Value</th><th>Standard</th></tr>
+            </thead>
+            <tbody id="tds-table-body"></tbody>
+          </table>
+        </div>
+        <div class="tds-certs-row" id="tds-modal-certs"></div>
+        <div class="tds-actions-row">
+          <button type="button" class="btn btn-primary" id="btn-tds-quote">Request Batch Quote</button>
+          <button type="button" class="btn btn-outline-dark" id="btn-tds-print">Print / Save TDS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEGAL / CERTIFICATE VERIFICATION MODAL -->
+  <div class="modal-backdrop" id="legal-modal-backdrop" hidden>
     <div class="legal-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title">
       <div class="legal-modal-header">
-        <h3 id="legal-modal-title">Privacy Policy</h3>
-        <button type="button" class="legal-modal-close" id="legal-modal-close" aria-label="Close Dialog">&#10005;</button>
+        <h3 id="legal-modal-title">Certificate Verification</h3>
+        <button type="button" class="modal-close-btn modal-close-inline" id="legal-modal-close" aria-label="Close">&#10005;</button>
       </div>
       <div class="legal-modal-body" id="legal-modal-body"></div>
     </div>
   </div>
 
-  <!-- ====================================================================
-       TINY ROBOT ICON CHATBOT (Compact Cute Robot Toy Button in Bottom-Right)
-       ==================================================================== -->
-  <aside class="chatbot-root" id="polymer-chatbot" aria-label="VIMS Polymer Assistant">
-    <button type="button" class="robot-launcher-btn" id="chatbot-launcher" aria-expanded="false"
-      aria-controls="chatbot-window" title="Ask VIMS Robot Assistant">
-      <svg class="robot-toy-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true">
-        <line x1="32" y1="7" x2="32" y2="16" stroke="#F5D77F" stroke-width="3.5" stroke-linecap="round" />
-        <circle cx="32" cy="6" r="4" fill="#F5D77F" />
-        <rect x="7" y="26" width="5" height="14" rx="2.5" fill="#D4AF37" />
-        <rect x="52" y="26" width="5" height="14" rx="2.5" fill="#D4AF37" />
-        <rect x="12" y="16" width="40" height="34" rx="12" fill="url(#robotHeadGrad)" stroke="#F5D77F"
-          stroke-width="2.5" />
-        <rect x="18" y="23" width="28" height="14" rx="6" fill="#06101E" />
-        <circle cx="25" cy="30" r="3.2" fill="#38BDF8" />
-        <circle cx="39" cy="30" r="3.2" fill="#38BDF8" />
-        <circle cx="26" cy="29" r="1.1" fill="#FFFFFF" />
-        <circle cx="40" cy="29" r="1.1" fill="#FFFFFF" />
-        <path d="M26 42 C29 45, 35 45, 38 42" stroke="#F5D77F" stroke-width="2.5" stroke-linecap="round" />
-        <defs>
-          <linearGradient id="robotHeadGrad" x1="12" y1="16" x2="52" y2="50" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#1E293B" />
-            <stop offset="100%" stop-color="#0F172A" />
-          </linearGradient>
-        </defs>
+  <!-- PLASTIC TECHNICAL ASSISTANT CHATBOT -->
+  <aside class="chatbot-root" id="polymer-chatbot" aria-label="Plastic Technical Desk">
+    <button type="button" class="assistant-launcher-btn" id="chatbot-launcher" aria-expanded="false" aria-controls="chatbot-window" title="Plastic Technical Desk">
+      <svg class="assistant-icon-svg" viewBox="0 0 40 40" fill="none">
+        <path d="M20 5L33 12.5V27.5L20 35L7 27.5V12.5L20 5Z" stroke="#38BDF8" stroke-width="2" />
+        <circle cx="15.5" cy="19" r="2.2" fill="#38BDF8" />
+        <circle cx="24.5" cy="19" r="2.2" fill="#38BDF8" />
+        <path d="M15.5 24.5C17 26.2 23 26.2 24.5 24.5" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round" />
       </svg>
     </button>
-
-    <div class="chatbot-window" id="chatbot-window" role="dialog" aria-modal="false"
-      aria-labelledby="chatbot-title" hidden>
+    <div class="chatbot-window" id="chatbot-window" role="dialog" aria-modal="false" aria-labelledby="chatbot-title" hidden>
       <div class="chatbot-header">
-        <div class="chatbot-header-info">
-          <h3 id="chatbot-title">VIMS Polymer Bot</h3>
-          <span class="chatbot-active-product" id="chatbot-active-product">Ask about rates &amp; grades</span>
+        <div>
+          <h3 id="chatbot-title" data-i18n="chat.title">Plastic Technical Desk</h3>
+          <span class="chatbot-active-product" data-i18n="chat.sub">Polymers &bull; 4 Moulding Lines</span>
         </div>
-        <button type="button" class="chatbot-close-btn" id="chatbot-close-btn" aria-label="Close Assistant">
-          &#10005;
-        </button>
+        <button type="button" class="chatbot-close-btn" id="chatbot-close-btn" aria-label="Close">&#10005;</button>
       </div>
-
-      <div class="chatbot-quick-actions" role="group" aria-label="Quick Questions">
-        <button type="button" class="chat-quick-chip" data-quick-query="Find a Polymer">Polymers</button>
-        <button type="button" class="chat-quick-chip" data-quick-query="Request a Quote">Rates</button>
-        <button type="button" class="chat-quick-chip" data-quick-query="Contact Our Team">Contact</button>
+      <div class="chatbot-quick-actions">
+        <button type="button" class="chat-quick-chip" data-quick-query="Injection Moulding Resins" data-i18n="nav.injection">Injection</button>
+        <button type="button" class="chat-quick-chip" data-quick-query="Roto Moulding LLDPE" data-i18n="nav.roto">Roto</button>
+        <button type="button" class="chat-quick-chip" data-quick-query="EPDM NBR Rubber" data-i18n="chat.rubber">Rubber</button>
+        <button type="button" class="chat-quick-chip" data-quick-query="Contact Sales" data-i18n="footer.contact">Contact</button>
       </div>
-
       <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite"></div>
-
       <form class="chatbot-input-bar" id="chatbot-form">
-        <label for="chatbot-input" class="sr-only">Ask about polymers</label>
-        <input type="text" id="chatbot-input" placeholder="Ask about polymers or rates..." autocomplete="off" />
-        <button type="submit" class="chatbot-send-btn" id="chatbot-send-btn">&#10148;</button>
+        <input type="text" id="chatbot-input" placeholder="Ask about PP, LLDPE, PEEK, EPDM..." data-i18n-placeholder="chat.placeholder" autocomplete="off" />
+        <button type="submit" class="chatbot-send-btn">&#10148;</button>
       </form>
     </div>
   </aside>
 
-  <script src="app.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="app.js?v=clientReady11"></script>
 </body>
 
 </html>

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080d" />
+  <title>Plastic | Admin Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05080d;
+      --surface: #0c1422;
+      --surface-2: #121d31;
+      --border: rgba(148, 163, 184, 0.18);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-deep: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-deep: #0369a1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid;
+      place-items: center;
+      padding: 4px;
+    }
+
+    .brand-title { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; display: block; line-height: 1.1; }
+    .brand-sub { font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #ffffff; border-color: transparent; }
+    .btn-primary:hover { color: #ffffff; filter: brightness(1.06); }
+    .btn-danger { color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.12); border-color: #ef4444; color: #ef4444; }
+    .btn-sm { padding: 5px 10px; font-size: 0.72rem; }
+
+    .shell { max-width: 1320px; margin: 0 auto; padding: 26px 24px 60px; }
+
+    /* Login Gate */
+    .login-wrap {
+      max-width: 400px;
+      margin: 72px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
+    }
+    .login-wrap h1 { font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 6px; }
+    .login-wrap p { font-size: 0.84rem; color: var(--muted); margin-bottom: 18px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+    .field input, .input, select {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      outline: none;
+    }
+    .field input:focus, .input:focus, select:focus { border-color: var(--accent); }
+    .demo-hint {
+      margin-top: 12px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .demo-hint strong { color: var(--accent); }
+    .err-msg { color: #f87171; font-size: 0.78rem; margin-bottom: 10px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .kpi-val { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; margin-top: 4px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.72rem; color: var(--accent); margin-top: 2px; }
+
+    /* Tabs */
+    .tabs { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .tab-group { display: flex; gap: 6px; }
+    .tab-btn {
+      cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .tab-btn.is-active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .panel-toolbar {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; min-width: 760px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); }
+    .sub-txt { display: block; font-size: 0.72rem; color: var(--muted); }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill-ok { background: rgba(34, 197, 94, 0.16); color: #22c55e; }
+    .pill-warn { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
+
+    .rate-input { width: 120px; padding: 6px 8px; font-size: 0.78rem; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 500;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    }
+    .toast[hidden], [hidden] { display: none !important; }
+
+    .empty-state { padding: 38px 16px; text-align: center; color: var(--muted); font-size: 0.86rem; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 540px) {
+      .topbar { padding: 10px 14px; }
+      .shell { padding: 18px 14px 48px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-val { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <path d="M20 4L34 12V28L20 36L6 28V12L20 4Z" stroke="#38BDF8" stroke-width="2" />
+          <circle cx="20" cy="20" r="3.4" fill="#38BDF8" />
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">Plastic</span>
+        <span class="brand-sub" data-i18n="sub">Admin Console</span>
+      </div>
+    </a>
+
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-sm" id="admin-lang-btn">हिंदी</button>
+      <button type="button" class="btn btn-sm" id="admin-theme-btn" aria-label="Toggle theme">☀ Light</button>
+      <a href="/" class="btn btn-sm" data-i18n="backSite">← Back to Website</a>
+      <button type="button" class="btn btn-sm btn-danger" id="admin-logout-btn" hidden data-i18n="logout">Logout</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Login View -->
+    <section class="login-wrap" id="login-view">
+      <h1 data-i18n="loginTitle">Admin Sign In</h1>
+      <p data-i18n="loginDesc">Manage customer quote enquiries, live polymer rates, and stock status.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="admin-pass" data-i18n="passLabel">Admin Passcode</label>
+          <input type="password" id="admin-pass" placeholder="Enter passcode" autocomplete="current-password" required />
+        </div>
+        <p class="err-msg" id="login-err" hidden></p>
+        <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="signIn">Sign In to Dashboard</button>
+      </form>
+      <div class="demo-hint" data-i18n="demoHint">Local demo passcode: <strong>admin123</strong></div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-view" hidden>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiTotal">Total Enquiries</div>
+          <div class="kpi-val" id="kpi-enquiries">0</div>
+          <div class="kpi-sub" data-i18n="kpiTotalSub">Live from quote form</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiNew">Pending / New</div>
+          <div class="kpi-val" id="kpi-new">0</div>
+          <div class="kpi-sub" data-i18n="kpiNewSub">Awaiting quotation</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiGrades">Polymer Grades</div>
+          <div class="kpi-val" id="kpi-grades">26</div>
+          <div class="kpi-sub" data-i18n="kpiGradesSub">Synced with catalog</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiStock">In-Stock Grades</div>
+          <div class="kpi-val" id="kpi-instock">26</div>
+          <div class="kpi-sub" data-i18n="kpiStockSub">4 Moulding Lines Active</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <div class="tab-group">
+          <button type="button" class="tab-btn is-active" data-tab="enquiries" data-i18n="tabEnq">Customer Enquiries</button>
+          <button type="button" class="tab-btn" data-tab="catalog" data-i18n="tabCat">Polymer Rates &amp; Stock</button>
+        </div>
+        <div class="toolbar-left">
+          <button type="button" class="btn btn-sm" id="btn-refresh" data-i18n="refresh">Refresh</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-export-csv" data-i18n="exportCsv">Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Enquiries Tab -->
+      <div class="panel" id="tab-enquiries">
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <input type="search" class="input" id="enq-search" placeholder="Search" style="min-width:210px" />
+            <select id="enq-status-filter">
+              <option value="all" data-i18n="allStatus">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Quoted">Quoted</option>
+              <option value="Won">Won</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+          <span class="sub-txt" id="enq-count-label"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colRef">Ref ID</th>
+                <th data-i18n="colCust">Customer</th>
+                <th data-i18n="colContact">Contact</th>
+                <th data-i18n="colGrade">Grade &amp; MOQ</th>
+                <th data-i18n="colNotes">Notes</th>
+                <th data-i18n="colStatus">Status</th>
+                <th data-i18n="colAct">Action</th>
+              </tr>
+            </thead>
+            <tbody id="enq-tbody"></tbody>
+          </table>
+          <div class="empty-state" id="enq-empty" hidden data-i18n="noEnq">No customer enquiries yet. Submissions from the main website appear here instantly.</div>
+        </div>
+      </div>
+
+      <!-- Catalog Rates Tab -->
+      <div class="panel" id="tab-catalog" hidden>
+        <div class="panel-toolbar">
+          <div class="toolbar-left">
+            <input type="search" class="input" id="cat-search" placeholder="Search" style="min-width:220px" />
+          </div>
+          <span class="sub-txt" data-i18n="catHint">Saved rates update live on the main website catalog.</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colMat">Material</th>
+                <th data-i18n="colFam">Family</th>
+                <th data-i18n="colRate">Rate (₹ / kg)</th>
+                <th data-i18n="colStock">Stock</th>
+                <th data-i18n="colSave">Update</th>
+              </tr>
+            </thead>
+            <tbody id="cat-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="admin-toast" hidden></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const ADMIN_PASSCODE = 'admin123';
+      let enquiries = [];
+      let catalog = [];
+      let lang = localStorage.getItem('plasticLang') || 'en';
+      let theme = localStorage.getItem('plasticTheme') || 'dark';
+
+      const I18N = {
+        en: {
+          sub: 'Admin Console',
+          backSite: '← Back to Website',
+          logout: 'Logout',
+          loginTitle: 'Admin Sign In',
+          loginDesc: 'Manage customer quote enquiries, live polymer rates, and stock status.',
+          passLabel: 'Admin Passcode',
+          signIn: 'Sign In to Dashboard',
+          demoHint: 'Local demo passcode: <strong>admin123</strong>',
+          kpiTotal: 'Total Enquiries',
+          kpiTotalSub: 'Live from quote form',
+          kpiNew: 'Pending / New',
+          kpiNewSub: 'Awaiting quotation',
+          kpiGrades: 'Polymer Grades',
+          kpiGradesSub: 'Synced with catalog',
+          kpiStock: 'In-Stock Grades',
+          kpiStockSub: '4 Moulding Lines Active',
+          tabEnq: 'Customer Enquiries',
+          tabCat: 'Polymer Rates & Stock',
+          refresh: 'Refresh',
+          exportCsv: 'Export CSV',
+          allStatus: 'All Statuses',
+          colRef: 'Ref ID',
+          colCust: 'Customer',
+          colContact: 'Contact',
+          colGrade: 'Grade & MOQ',
+          colNotes: 'Notes',
+          colStatus: 'Status',
+          colAct: 'Action',
+          noEnq: 'No customer enquiries yet. Submissions from the main website appear here instantly.',
+          catHint: 'Saved rates update live on the main website catalog.',
+          colMat: 'Material',
+          colFam: 'Family',
+          colRate: 'Rate (₹ / kg)',
+          colStock: 'Stock',
+          colSave: 'Update',
+          search: 'Search',
+          inStock: 'In Stock',
+          onOrder: 'On Order',
+          save: 'Save',
+          del: 'Delete'
+        },
+        hi: {
+          sub: 'एडमिन कंसोल',
+          backSite: '← वेबसाइट पर वापस जाएं',
+          logout: 'लॉगआउट',
+          loginTitle: 'एडमिन लॉगिन',
+          loginDesc: 'ग्राहक कोट पूछताछ, लाइव पॉलिमर दरें और स्टॉक स्थिति प्रबंधित करें।',
+          passLabel: 'एडमिन पासकोड',
+          signIn: 'डैशबोर्ड में साइन इन करें',
+          demoHint: 'स्थानीय डेमो पासकोड: <strong>admin123</strong>',
+          kpiTotal: 'कुल पूछताछ',
+          kpiTotalSub: 'कोट फॉर्म से लाइव',
+          kpiNew: 'लंबित / नई',
+          kpiNewSub: 'कोटेशन की प्रतीक्षा में',
+          kpiGrades: 'पॉलिमर ग्रेड',
+          kpiGradesSub: 'कैटलॉग के साथ सिंक',
+          kpiStock: 'स्टॉक में ग्रेड',
+          kpiStockSub: '4 मोल्डिंग लाइन सक्रिय',
+          tabEnq: 'ग्राहक पूछताछ',
+          tabCat: 'पॉलिमर दरें और स्टॉक',
+          refresh: 'रिफ्रेश',
+          exportCsv: 'CSV निर्यात',
+          allStatus: 'सभी स्थिति',
+          colRef: 'संदर्भ आईडी',
+          colCust: 'ग्राहक',
+          colContact: 'संपर्क',
+          colGrade: 'ग्रेड और मात्रा',
+          colNotes: 'नोट्स',
+          colStatus: 'स्थिति',
+          colAct: 'क्रिया',
+          noEnq: 'अभी तक कोई पूछताछ नहीं है। मुख्य वेबसाइट के अनुरोध यहाँ तुरंत दिखाई देंगे।',
+          catHint: 'सहेजी गई दरें मुख्य वेबसाइट पर तुरंत अपडेट हो जाती हैं।',
+          colMat: 'सामग्री',
+          colFam: 'श्रेणी',
+          colRate: 'दर (₹ / किग्रा)',
+          colStock: 'स्टॉक',
+          colSave: 'अपडेट',
+          search: 'खोजें',
+          inStock: 'स्टॉक में',
+          onOrder: 'ऑर्डर पर',
+          save: 'सहेजें',
+          del: 'हटाएं'
+        }
+      };
+
+      const toastEl = document.getElementById('admin-toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', theme);
+        const btn = document.getElementById('admin-theme-btn');
+        if (btn) btn.textContent = theme === 'dark' ? (lang === 'hi' ? '☀ लाइट' : '☀ Light') : (lang === 'hi' ? '☾ डार्क' : '☾ Dark');
+      }
+
+      function applyLang() {
+        const dict = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (!dict[key]) return;
+          if (key === 'demoHint') el.innerHTML = dict[key];
+          else el.textContent = dict[key];
+        });
+        const langBtn = document.getElementById('admin-lang-btn');
+        if (langBtn) langBtn.textContent = lang === 'en' ? 'हिंदी' : 'EN';
+        const enqS = document.getElementById('enq-search');
+        const catS = document.getElementById('cat-search');
+        if (enqS) enqS.placeholder = dict.search;
+        if (catS) catS.placeholder = dict.search;
+        applyTheme();
+        renderEnquiries();
+        renderCatalog();
+      }
+
+      document.getElementById('admin-theme-btn').addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('plasticTheme', theme);
+        applyTheme();
+      });
+
+      document.getElementById('admin-lang-btn').addEventListener('click', () => {
+        lang = lang === 'en' ? 'hi' : 'en';
+        localStorage.setItem('plasticLang', lang);
+        applyLang();
+      });
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function updateKpis() {
+        document.getElementById('kpi-enquiries').textContent = String(enquiries.length);
+        document.getElementById('kpi-new').textContent = String(enquiries.filter(e => (e.status || 'New') === 'New').length);
+        document.getElementById('kpi-grades').textContent = String(catalog.length);
+        document.getElementById('kpi-instock').textContent = String(catalog.filter(c => c.inStock !== false).length);
+      }
+
+      function renderEnquiries() {
+        const tbody = document.getElementById('enq-tbody');
+        const empty = document.getElementById('enq-empty');
+        const countLabel = document.getElementById('enq-count-label');
+        const q = (document.getElementById('enq-search').value || '').toLowerCase().trim();
+        const st = document.getElementById('enq-status-filter').value || 'all';
+        const dict = I18N[lang] || I18N.en;
+
+        const filtered = enquiries.filter(item => {
+          const stOk = st === 'all' || (item.status || 'New') === st;
+          const qOk = !q || JSON.stringify(item).toLowerCase().includes(q);
+          return stOk && qOk;
+        });
+
+        if (countLabel) countLabel.textContent = `${filtered.length} / ${enquiries.length}`;
+        if (!filtered.length) {
+          tbody.innerHTML = '';
+          empty.hidden = false;
+          return;
+        }
+        empty.hidden = true;
+
+        tbody.innerHTML = filtered.map(item => {
+          const dt = item.createdAt ? new Date(item.createdAt).toLocaleString() : '';
+          const status = item.status || 'New';
+          return `
+            <tr>
+              <td><span class="mono">${escapeHtml(item.referenceId)}</span><span class="sub-txt">${escapeHtml(dt)}</span></td>
+              <td><strong>${escapeHtml(item.name)}</strong><span class="sub-txt">${escapeHtml(item.company || '—')}</span></td>
+              <td>${escapeHtml(item.contact)}</td>
+              <td><strong>${escapeHtml(item.polymer)}</strong><span class="sub-txt">${escapeHtml(item.quantity || 'Standard')}</span></td>
+              <td>${escapeHtml(item.notes || '—')}</td>
+              <td>
+                <select data-enq-status="${escapeHtml(item.referenceId)}">
+                  ${['New', 'Quoted', 'Won', 'Closed'].map(opt => `<option value="${opt}" ${status === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+                </select>
+              </td>
+              <td>
+                <button type="button" class="btn btn-sm btn-danger" data-enq-del="${escapeHtml(item.referenceId)}">${dict.del}</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-enq-status]').forEach(sel => {
+          sel.addEventListener('change', async () => {
+            const id = sel.getAttribute('data-enq-status');
+            const res = await fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: sel.value })
+            });
+            if (res.ok) {
+              const target = enquiries.find(x => x.referenceId === id);
+              if (target) target.status = sel.value;
+              updateKpis();
+              showToast(`Updated ${id} → ${sel.value}`);
+            }
+          });
+        });
+
+        tbody.querySelectorAll('[data-enq-del]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-enq-del');
+            const res = await fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, { method: 'DELETE' });
+            if (res.ok) {
+              enquiries = enquiries.filter(x => x.referenceId !== id);
+              updateKpis();
+              renderEnquiries();
+              showToast(`Removed ${id}`);
+            }
+          });
+        });
+      }
+
+      function renderCatalog() {
+        const tbody = document.getElementById('cat-tbody');
+        const q = (document.getElementById('cat-search').value || '').toLowerCase().trim();
+        const dict = I18N[lang] || I18N.en;
+
+        const filtered = catalog.filter(item => !q || item.name.toLowerCase().includes(q) || item.family.toLowerCase().includes(q) || item.id.toLowerCase().includes(q));
+
+        tbody.innerHTML = filtered.map(item => {
+          const inStock = item.inStock !== false;
+          return `
+            <tr data-grade-row="${escapeHtml(item.id)}">
+              <td><strong>${escapeHtml(item.name)}</strong><span class="sub-txt">${escapeHtml(item.density || '')}</span></td>
+              <td>${escapeHtml(item.family)}</td>
+              <td><input type="text" class="input rate-input" value="${escapeHtml(item.priceStatus)}" data-rate-input="${escapeHtml(item.id)}" /></td>
+              <td>
+                <button type="button" class="pill ${inStock ? 'pill-ok' : 'pill-warn'}" style="border:none;cursor:pointer" data-stock-toggle="${escapeHtml(item.id)}" data-stock-val="${inStock ? '1' : '0'}">
+                  ${inStock ? dict.inStock : dict.onOrder}
+                </button>
+              </td>
+              <td>
+                <button type="button" class="btn btn-sm btn-primary" data-grade-save="${escapeHtml(item.id)}">${dict.save}</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-stock-toggle]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const next = btn.getAttribute('data-stock-val') !== '1';
+            btn.setAttribute('data-stock-val', next ? '1' : '0');
+            btn.className = `pill ${next ? 'pill-ok' : 'pill-warn'}`;
+            btn.textContent = next ? dict.inStock : dict.onOrder;
+          });
+        });
+
+        tbody.querySelectorAll('[data-grade-save]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-grade-save');
+            const rateInput = tbody.querySelector(`[data-rate-input="${id}"]`);
+            const stockBtn = tbody.querySelector(`[data-stock-toggle="${id}"]`);
+            const priceStatus = rateInput ? rateInput.value.trim() : '';
+            const inStock = stockBtn ? stockBtn.getAttribute('data-stock-val') === '1' : true;
+            const res = await fetch(`/api/admin/catalog/${encodeURIComponent(id)}`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ priceStatus, inStock })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const idx = catalog.findIndex(c => c.id === id);
+              if (idx >= 0 && data.item) catalog[idx] = data.item;
+              updateKpis();
+              showToast(`Saved ${data.item?.name || id} (${priceStatus})`);
+            }
+          });
+        });
+      }
+
+      async function loadData() {
+        const [eRes, cRes] = await Promise.all([
+          fetch('/api/admin/enquiries'),
+          fetch('/api/catalog')
+        ]);
+        if (eRes.ok) {
+          const eData = await eRes.json();
+          enquiries = Array.isArray(eData.enquiries) ? eData.enquiries : [];
+        }
+        if (cRes.ok) {
+          const cData = await cRes.json();
+          catalog = Array.isArray(cData.catalog) ? cData.catalog : [];
+        }
+        updateKpis();
+        renderEnquiries();
+        renderCatalog();
+      }
+
+      function setAuthed(ok) {
+        document.getElementById('login-view').hidden = ok;
+        document.getElementById('dashboard-view').hidden = !ok;
+        document.getElementById('admin-logout-btn').hidden = !ok;
+        if (ok) loadData();
+      }
+
+      document.getElementById('login-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const val = document.getElementById('admin-pass').value.trim();
+        const err = document.getElementById('login-err');
+        if (val === ADMIN_PASSCODE) {
+          sessionStorage.setItem('plasticAdminAuth', '1');
+          err.hidden = true;
+          setAuthed(true);
+        } else {
+          err.textContent = lang === 'hi' ? 'गलत पासकोड। डेमो पासकोड: admin123' : 'Incorrect passcode. Demo passcode: admin123';
+          err.hidden = false;
+        }
+      });
+
+      document.getElementById('admin-logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem('plasticAdminAuth');
+        document.getElementById('admin-pass').value = '';
+        setAuthed(false);
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = btn.getAttribute('data-tab');
+          document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
+          document.getElementById('tab-enquiries').hidden = t !== 'enquiries';
+          document.getElementById('tab-catalog').hidden = t !== 'catalog';
+        });
+      });
+
+      document.getElementById('enq-search').addEventListener('input', renderEnquiries);
+      document.getElementById('enq-status-filter').addEventListener('change', renderEnquiries);
+      document.getElementById('cat-search').addEventListener('input', renderCatalog);
+      document.getElementById('btn-refresh').addEventListener('click', () => loadData().then(() => showToast('Refreshed')));
+
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const headers = ['ReferenceId', 'CreatedAt', 'Status', 'Name', 'Company', 'Contact', 'Polymer', 'Quantity', 'Notes'];
+        const rows = enquiries.map(e => headers.map(h => {
+          const key = h.charAt(0).toLowerCase() + h.slice(1);
+          const v = String(e[key] ?? '').replace(/"/g, '""');
+          return `"${v}"`;
+        }).join(','));
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `plastic-enquiries-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      applyLang();
+      setAuthed(sessionStorage.getItem('plasticAdminAuth') === '1');
+    })();
+  </script>
+</body>
+
+</html>
