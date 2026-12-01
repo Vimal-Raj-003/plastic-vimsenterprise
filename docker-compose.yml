@@ -1,8 +1,8 @@
 services:
   plastic-web:
     build: .
-    container_name: vims-plastic-web
-    restart: always
+    container_name: plastic-web
+    restart: unless-stopped
     ports:
       - "4500:4500"
     environment:
